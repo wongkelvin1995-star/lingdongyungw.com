@@ -1,0 +1,7 @@
+# 生成的发布目录（由 node _build/dist.mjs 产出）
+_dist/
+# 本机工具配置
+.claude/
+# 内部工作文档与验收输出，不进公开仓库
+_build/SEO改造报告.md
+_build/check-result.json
