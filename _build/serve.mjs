@@ -4,8 +4,10 @@ import path from 'node:path';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const BASE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = +process.argv[2] || 4173;
+// 第二个参数：要预览的目录（相对项目根目录），默认是项目根目录
+const ROOT = process.argv[3] ? path.resolve(BASE, process.argv[3]) : BASE;
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json' };
 
 http.createServer((req, res) => {
@@ -15,7 +17,7 @@ http.createServer((req, res) => {
   if (p.endsWith('/')) p += 'index.html';
   let f = path.join(ROOT, p);
   if (!path.extname(f) && fs.existsSync(f + '.html')) f += '.html';
-  if (f.startsWith(ROOT) && !p.startsWith('/_build') && !p.startsWith('/_dist') && fs.existsSync(f) && fs.statSync(f).isFile()) {
+  if (f.startsWith(ROOT) && !p.startsWith('/_build') && !p.startsWith('/_dist') && !p.startsWith('/sub/') && fs.existsSync(f) && fs.statSync(f).isFile()) {
     res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' });
     fs.createReadStream(f).pipe(res);
   } else {
