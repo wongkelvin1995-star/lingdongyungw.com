@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { SITE, SITE_NAME, CLEAN_URLS, TODAY, render, prose, canonical } from './lib.mjs';
+import { SITE, SITE_NAME, BRAND, CLEAN_URLS, TODAY, render, prose, canonical } from './lib.mjs';
 import { home } from './home.mjs';
 import { PAGES } from './pages.mjs';
 import { ARTICLES_A } from './articles1.mjs';
@@ -24,16 +24,16 @@ function articlePage(a) {
     ld: [{
       '@context': 'https://schema.org', '@type': 'Article', headline: a.h1, description: a.desc,
       datePublished: a.pub, dateModified: a.upd, inLanguage: 'zh-CN',
-      author: { '@type': 'Organization', name: SITE_NAME, url: SITE + '/' },
+      author: { '@type': 'Organization', name: BRAND, url: SITE + '/' },
       publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE + '/' },
       mainEntityOfPage: canonical(p),
     }],
     body: prose(`<article><h1>${a.h1}</h1>
-<div class="meta">发布于 <time datetime="${a.pub}">${a.pub}</time> · 更新于 <time datetime="${a.upd}">${a.upd}</time> · 作者：${SITE_NAME}站长 · 第三方测评</div>
+<div class="meta">发布于 <time datetime="${a.pub}">${a.pub}</time> · 更新于 <time datetime="${a.upd}">${a.upd}</time> · 作者：${BRAND}</div>
 ${a.body}
 <h2>资料来源</h2><ul class="src">${a.sources.map(s => `<li>${link(s)}</li>`).join('')}</ul>
 <h2>相关内容</h2><ul>${a.related.map(s => `<li>${link(s)}</li>`).join('')}</ul>
-<p class="note">本文由第三方测评站撰写，本站含灵动云的推广链接。文中关于灵动云的数据来自站长实测或品牌方资料，已分别注明日期与局限。请遵守你所在地的法律法规。</p>
+<p class="note">本文由灵动云官网发布。文中的测试数据来自本站在特定时间和条件下的测试，已分别注明日期与局限。请遵守你所在地的法律法规。</p>
 </article>`),
   };
 }
@@ -49,11 +49,11 @@ const bySlug = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
 const blogIndex = {
   path: 'blog/index.html', nav: 'blog', crumb: [['知识中心', 'blog/index.html']],
   title: '灵动云网络知识中心｜机场选购、VPN、Clash 与专线技术专题',
-  desc: `灵动云测评的网络知识中心：${ARTICLES.length} 篇原创专题，涵盖 2026–2027 年度机场选购、VPN 与机场的区别、Clash 与 FlClash、IEPL 与 IPLC 专线、IP 质量判断和故障排查。`,
+  desc: `灵动云官网的网络知识中心：${ARTICLES.length} 篇原创专题，涵盖 2026–2027 年度机场选购、VPN 与机场的区别、Clash 与 FlClash、IEPL 与 IPLC 专线、IP 质量判断和故障排查。`,
   kw: '科学上网指南', kw2: ['网络知识中心', '梯子教程', '机场知识'], intent: '内容聚合',
-  ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: '灵动云测评网络知识中心', url: canonical('blog/index.html'), inLanguage: 'zh-CN' }],
+  ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: '灵动云官网网络知识中心', url: canonical('blog/index.html'), inLanguage: 'zh-CN' }],
   body: prose(`<h1>灵动云网络知识中心</h1><div class="meta">共 ${ARTICLES.length} 篇原创专题 · 页面更新于 ${TODAY}</div>
-<p>这里的文章由本站撰写，解释选购机场、使用客户端和判断线路质量时会遇到的实际问题。涉及灵动云的数据都注明了来源、日期和局限。本站含灵动云的推广链接。</p>
+<p>这里的文章由灵动云官网发布，解释选购机场、使用客户端和判断线路质量时会遇到的实际问题。涉及灵动云的数据都注明了来源、日期和局限。</p>
 ${GROUPS.map(([g, slugs]) => `<h2>${g}</h2><div class="grid g2">${slugs.map(s => { const a = bySlug[s]; return `<div class="card"><h3><a href="@/blog/${a.slug}.html">${a.h1}</a></h3><p>${a.desc}</p><span class="when">更新于 ${a.upd}</span></div>`; }).join('')}</div>`).join('')}`, true),
 };
 for (const [, slugs] of GROUPS) for (const s of slugs) if (!bySlug[s]) throw new Error('未知文章 ' + s);

@@ -2,15 +2,14 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>灵动云 IP 质量与验证资料｜IP 归属地、ASN 与检测说明</title>
-<meta name="description" content="本站整理的灵动云网络验证资料：节点地区、线路类型、流量倍率、IP 归属地与 ASN 样本、检测工具和日期，并标明哪些项目没有测过、哪些数据由品牌方提供。">
+<meta name="description" content="灵动云网络验证资料：节点地区、线路类型、流量倍率、IP 归属地与 ASN 样本、检测工具和日期，并标明每条数据的来源与局限，以及哪些项目没有测过。">
 <link rel="canonical" href="https://lingdongyungw.com/verify">
-<meta property="og:type" content="website"><meta property="og:site_name" content="灵动云测评"><meta property="og:title" content="灵动云 IP 质量与验证资料｜IP 归属地、ASN 与检测说明"><meta property="og:description" content="本站整理的灵动云网络验证资料：节点地区、线路类型、流量倍率、IP 归属地与 ASN 样本、检测工具和日期，并标明哪些项目没有测过、哪些数据由品牌方提供。"><meta property="og:url" content="https://lingdongyungw.com/verify"><meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website"><meta property="og:site_name" content="灵动云官网"><meta property="og:title" content="灵动云 IP 质量与验证资料｜IP 归属地、ASN 与检测说明"><meta property="og:description" content="灵动云网络验证资料：节点地区、线路类型、流量倍率、IP 归属地与 ASN 样本、检测工具和日期，并标明每条数据的来源与局限，以及哪些项目没有测过。"><meta property="og:url" content="https://lingdongyungw.com/verify"><meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.ico?v=3" sizes="48x48">
-<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
-<link rel="icon" href="favicon-32x32.png?v=3" type="image/png" sizes="32x32">
-<link rel="icon" href="favicon-16x16.png?v=3" type="image/png" sizes="16x16">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3" sizes="180x180">
+<link rel="icon" href="favicon.ico?v=4" sizes="48x48">
+<link rel="icon" href="favicon-32x32.png?v=4" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16x16.png?v=4" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4" sizes="180x180">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#1557d6">
 <link rel="stylesheet" href="assets/style.css">
@@ -18,35 +17,35 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://lingdongyungw.com/"},{"@type":"ListItem","position":2,"name":"IP 质量与验证资料","item":"https://lingdongyungw.com/verify"}]}</script>
 </head><body class="sky">
 <a class="skip" href="#main">跳到正文</a>
-<div class="notice" role="note">本站由个人站长运营，是第三方测评站，不是灵动云官方网站。页面中的注册与购买按钮为推广链接，你通过它购买时本站可能获得佣金，价格不受影响。</div>
+<div class="notice" role="note">本站是灵动云官方网站。注册与购买按钮带有推广参数，价格不受影响；账号、订单与售后在灵动云用户中心办理。</div>
 <header class="top"><div class="wrap bar">
-<a class="logo" href="./" aria-label="灵动云测评首页" title="返回灵动云测评首页"><svg class="mark" viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="灵动云测评 LOGO"><circle cx="32" cy="32" r="32" fill="#6a3de8"/><path fill="#fff" d="M15,26.58L23.09,26.58 23.09,40.69C24.95,39.31 26.24,38.31 26.98,37.7 27.14,39.71 27.37,41.41 27.66,42.79 24.15,45.06 21.66,47.03 20.2,48.71L17.65,45.34C18.22,44.6,18.51,43.64,18.51,42.44L18.51,31.05 15,31.05 15,26.58z M30.49,22.07L33.38,30.16 29.04,31.57C28.1,28.79,27.11,26.06,26.08,23.38L30.49,22.07z M44.42,21.8L48.69,23.38 44.9,31.81 41.02,30.09C42.05,27.82,43.18,25.05,44.42,21.8z M26.84,16.77L47.93,16.77 47.93,21.18 39.88,21.18 39.88,32.95 49,32.95 49,37.35 39.88,37.35 39.88,48.98 34.86,48.98 34.86,37.35 25.15,37.35 25.15,32.95 34.86,32.95 34.86,21.18 26.84,21.18 26.84,16.77z M20.92,15.02C22.5,17.15,24,19.28,25.43,21.42L21.06,24.1C19.96,22.11,18.57,19.85,16.89,17.32L20.92,15.02z"/></svg><span>灵动云测评</span></a>
+<a class="logo" href="./" aria-label="灵动云官网首页" title="返回灵动云官网首页"><img class="mark" src="assets/img/lingdongyun-logo.png" alt="灵动云品牌图标" width="36" height="36"><span>灵动云官网</span></a>
 <nav class="nav" aria-label="主导航"><a href="./">首页</a><a href="pricing">套餐价格</a><a href="clients">客户端</a><a href="blog/airport-guide-2026-2027">选购指南</a><a href="blog/">知识中心</a><a href="nodes" class="on" aria-current="page">节点线路</a><a href="faq">帮助中心</a></nav>
 <div class="acts"><a class="btn ghost" href="pricing">查看套餐</a><a class="btn primary" href="https://varnexa.lingdongaff.com/#/?code=PfgSERFW" target="_blank" rel="sponsored nofollow noopener">立即注册</a></div>
 </div></header>
 <nav class="crumb wrap" aria-label="面包屑"><a href="./">首页</a> › <span>IP 质量与验证资料</span></nav>
 <main id="main"><div class="wrap prose"><h1>灵动云网络技术与 IP 质量验证资料</h1><div class="meta">页面更新于 2026-12-18</div>
-<div class="box"><b>数据性质说明：</b>本页的数据分两类：站长自己的实测，以及灵动云品牌方提供的资料，每条都标了来源。它们都不是第三方机构的独立认证。没有测过的项目标为"未测试"，不写结论。</div>
+<div class="box"><b>数据性质说明：</b>本页的数据分两类：本站在特定时间和条件下的实测，以及灵动云的服务资料与自检，每条都标了来源。它们都是灵动云自己的数据，不是第三方机构的独立认证。没有测过的项目标为"未测试"，不写结论。</div>
 <h2>验证项目一览</h2>
 <div class="tw"><table><thead><tr><th>项目</th><th>内容</th><th>来源与状态</th></tr></thead><tbody>
-<tr><td><b>节点地区</b></td><td>香港 20、台湾 10、日本 10、新加坡 10、美国 10，共 60 个</td><td>品牌资料；2026-11-29 实测客户端列表为 60 个</td></tr>
-<tr><td><b>线路类型</b></td><td>周期套餐 IEPL + BGP；穿云 IPLC</td><td>品牌资料，本站无法独立验证</td></tr>
-<tr><td><b>流量倍率</b></td><td>全部节点 1x</td><td>品牌资料</td></tr>
-<tr><td><b>IP 归属地</b></td><td>1 条样本：日本5 节点，出口位于日本千叶县船桥市</td><td>站长实测，仅单节点</td></tr>
-<tr><td><b>ASN</b></td><td>1 条样本：日本5 节点，AS45691</td><td>站长实测，仅单节点</td></tr>
+<tr><td><b>节点地区</b></td><td>香港 20、台湾 10、日本 10、新加坡 10、美国 10，共 60 个</td><td>服务资料；2026-11-29 实测客户端列表为 60 个</td></tr>
+<tr><td><b>线路类型</b></td><td>周期套餐 IEPL + BGP；穿云 IPLC</td><td>服务资料，没有第三方机构的独立验证</td></tr>
+<tr><td><b>流量倍率</b></td><td>全部节点 1x</td><td>服务资料</td></tr>
+<tr><td><b>IP 归属地</b></td><td>1 条样本：日本5 节点，出口位于日本千叶县船桥市</td><td>本站实测，仅单节点</td></tr>
+<tr><td><b>ASN</b></td><td>1 条样本：日本5 节点，AS45691</td><td>本站实测，仅单节点</td></tr>
 <tr><td><b>IP 地址类型</b></td><td>各节点为住宅、机房还是其他类型</td><td>未测试</td></tr>
 <tr><td><b>IP 风险检测结果</b></td><td>各节点的风险评分</td><td>未测试</td></tr>
 <tr><td><b>客户端兼容性测试</b></td><td>第三方客户端的测试版本与日期</td><td>未测试</td></tr>
 </tbody></table></div>
 <h2>已有的实测样本</h2>
 <div class="tw"><table><thead><tr><th>检测日期</th><th>内容</th><th>检测工具</th><th>来源</th></tr></thead><tbody>
-<tr><td>2026-11-29</td><td>晚高峰节点延迟，60 个节点全部有响应，平均 41.8 ms</td><td>官方客户端延迟读数</td><td>站长实测，单次</td></tr>
-<tr><td>2026-11-30</td><td>17 项常见服务的连通性，全部可连通</td><td>连通性检测</td><td>品牌方提供，本站未复测</td></tr>
-<tr><td>2026-11-10</td><td>日本5 节点的测速、IP 归属地与 ASN</td><td>IPCheck.ing（Cloudflare 测速）</td><td>站长实测，单节点单次</td></tr>
-<tr><td>日期未注明</td><td>新加坡、香港、日本、美国四节点的下载与上传速度</td><td>Cloudflare Speed Test</td><td>站长实测，凌晨时段</td></tr>
+<tr><td>2026-11-29</td><td>晚高峰节点延迟，60 个节点全部有响应，平均 41.8 ms</td><td>官方客户端延迟读数</td><td>本站实测，单次</td></tr>
+<tr><td>2026-11-30</td><td>17 项常见服务的连通性，全部可连通</td><td>连通性检测</td><td>灵动云自检，未复测</td></tr>
+<tr><td>2026-11-10</td><td>日本5 节点的测速、IP 归属地与 ASN</td><td>IPCheck.ing（Cloudflare 测速）</td><td>本站实测，单节点单次</td></tr>
+<tr><td>日期未注明</td><td>新加坡、香港、日本、美国四节点的下载与上传速度</td><td>Cloudflare Speed Test</td><td>本站实测，凌晨时段</td></tr>
 </tbody></table></div>
 <p>每条样本的完整读数、测试条件和局限见<a href="records">实测记录</a>。</p>
-<h2>关于"原生 IP"</h2><p>本站没有测过各节点的 IP 类型，也没有查到灵动云公开的相关数据，因此不对节点是否为原生 IP 下结论，也不对任何流媒体或 AI 服务的解锁率作判断。连通性检测只说明当次能否连上，不代表账号注册或付费功能可用。概念和判断方法见<a href="blog/native-ip-and-ip-quality">原生 IP 与 IP 纯净度应该如何判断</a>。</p>
+<h2>关于"原生 IP"</h2><p>本站没有测过各节点的 IP 类型，目前没有可以公开的相关数据，因此不对节点是否为原生 IP 下结论，也不对任何流媒体或 AI 服务的解锁率作判断。连通性检测只说明当次能否连上，不代表账号注册或付费功能可用。概念和判断方法见<a href="blog/native-ip-and-ip-quality">原生 IP 与 IP 纯净度应该如何判断</a>。</p>
 <h2>你可以自己验证</h2><ol><li>连接某个节点后，打开任意一个 IP 查询网站，查看出口 IP 的归属地和 ASN。</li><li>在同一个网站查看 IP 类型与风险评分。不同网站的数据库不一样，建议对照两三个。</li><li>用<a href="speedtest">网络速测</a>在晚高峰测延迟、抖动、下载和上传。</li><li>换一个时间段再测一次，比较两次结果的差距。</li></ol>
 <h2>客户端兼容性</h2><p>官方客户端支持 Windows、macOS 和 Android。第三方客户端的情况见<a href="clients">第三方客户端兼容中心</a>。灵动云与 FlClash 等开源项目没有认证关系。</p></div></main>
 <footer class="foot"><div class="wrap fgrid fgrid5">
@@ -54,8 +53,8 @@
 <nav aria-label="客户端与教程"><h4>客户端与教程</h4><a href="download">客户端获取方式</a><a href="clients">第三方客户端兼容</a><a href="guide">使用教程</a><a href="speedtest">在线网络速测</a></nav>
 <nav aria-label="知识中心"><h4>知识中心</h4><a href="blog/">全部专题文章</a><a href="blog/airport-guide-2026-2027">2026–2027 年度机场选购指南</a><a href="blog/lingdongyun-review">灵动云怎么样</a><a href="blog/lingdongyun-troubleshooting">故障排查指南</a></nav>
 <nav aria-label="实测与验证"><h4>实测与验证</h4><a href="nodes">节点地区与线路</a><a href="verify">IP 质量与验证资料</a><a href="records">实测记录</a><a href="status">可用性快照</a><a href="announcements">更新记录</a></nav>
-<nav aria-label="关于本站"><h4>关于本站</h4><a href="about">本站说明与推广披露</a><a href="faq">常见问题</a><a href="contact">灵动云客服渠道</a><a href="terms">使用条款</a><a href="privacy">隐私政策</a></nav>
-</div><div class="wrap fine"><a class="logo" href="./"><svg class="mark" viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="灵动云测评 LOGO"><circle cx="32" cy="32" r="32" fill="#6a3de8"/><path fill="#fff" d="M15,26.58L23.09,26.58 23.09,40.69C24.95,39.31 26.24,38.31 26.98,37.7 27.14,39.71 27.37,41.41 27.66,42.79 24.15,45.06 21.66,47.03 20.2,48.71L17.65,45.34C18.22,44.6,18.51,43.64,18.51,42.44L18.51,31.05 15,31.05 15,26.58z M30.49,22.07L33.38,30.16 29.04,31.57C28.1,28.79,27.11,26.06,26.08,23.38L30.49,22.07z M44.42,21.8L48.69,23.38 44.9,31.81 41.02,30.09C42.05,27.82,43.18,25.05,44.42,21.8z M26.84,16.77L47.93,16.77 47.93,21.18 39.88,21.18 39.88,32.95 49,32.95 49,37.35 39.88,37.35 39.88,48.98 34.86,48.98 34.86,37.35 25.15,37.35 25.15,32.95 34.86,32.95 34.86,21.18 26.84,21.18 26.84,16.77z M20.92,15.02C22.5,17.15,24,19.28,25.43,21.42L21.06,24.1C19.96,22.11,18.57,19.85,16.89,17.32L20.92,15.02z"/></svg><span>灵动云测评</span></a>
-<p>本站由个人站长运营，是第三方测评站，与灵动云品牌方无隶属关系，"灵动云"名称与标识归其权利人所有。页面中的注册与购买按钮为推广链接。价格与资料核对于 2026-12-09，页面更新于 2026-12-18，实际以灵动云结算页为准。测试数据是特定时间和条件下的结果，速度与可用性不作保证。请遵守你所在国家或地区的法律法规。</p></div></footer>
+<nav aria-label="关于本站"><h4>关于本站</h4><a href="about">关于本站</a><a href="faq">常见问题</a><a href="contact">灵动云客服渠道</a><a href="terms">使用条款</a><a href="privacy">隐私政策</a></nav>
+</div><div class="wrap fine"><a class="logo" href="./"><img class="mark" src="assets/img/lingdongyun-logo.png" alt="灵动云品牌图标" width="36" height="36"><span>灵动云官网</span></a>
+<p>本站是灵动云官方网站。价格与资料核对于 2026-12-09，页面更新于 2026-12-18，实际以灵动云结算页为准。测试数据是特定时间和条件下的结果，速度与可用性不作保证。Clash、FlClash、Shadowrocket 等第三方客户端是各自开发者的产品，不是灵动云开发的，灵动云与它们没有合作或认证关系。请遵守你所在国家或地区的法律法规。</p></div></footer>
 
 </body></html>

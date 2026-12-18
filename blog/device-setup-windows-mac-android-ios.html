@@ -4,30 +4,29 @@
 <title>Windows、Mac、安卓及 iPhone 网络连接指南｜灵动云多设备设置</title>
 <meta name="description" content="分别说明在 Windows、macOS、Android 和 iPhone 上连接灵动云的步骤和各系统特有的设置：权限授权、后台保活、系统代理与 TUN，以及多设备共用的注意事项。">
 <link rel="canonical" href="https://lingdongyungw.com/blog/device-setup-windows-mac-android-ios">
-<meta property="og:type" content="article"><meta property="og:site_name" content="灵动云测评"><meta property="og:title" content="Windows、Mac、安卓及 iPhone 网络连接指南｜灵动云多设备设置"><meta property="og:description" content="分别说明在 Windows、macOS、Android 和 iPhone 上连接灵动云的步骤和各系统特有的设置：权限授权、后台保活、系统代理与 TUN，以及多设备共用的注意事项。"><meta property="og:url" content="https://lingdongyungw.com/blog/device-setup-windows-mac-android-ios"><meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article"><meta property="og:site_name" content="灵动云官网"><meta property="og:title" content="Windows、Mac、安卓及 iPhone 网络连接指南｜灵动云多设备设置"><meta property="og:description" content="分别说明在 Windows、macOS、Android 和 iPhone 上连接灵动云的步骤和各系统特有的设置：权限授权、后台保活、系统代理与 TUN，以及多设备共用的注意事项。"><meta property="og:url" content="https://lingdongyungw.com/blog/device-setup-windows-mac-android-ios"><meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="../favicon.ico?v=3" sizes="48x48">
-<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
-<link rel="icon" href="../favicon-32x32.png?v=3" type="image/png" sizes="32x32">
-<link rel="icon" href="../favicon-16x16.png?v=3" type="image/png" sizes="16x16">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3" sizes="180x180">
+<link rel="icon" href="../favicon.ico?v=4" sizes="48x48">
+<link rel="icon" href="../favicon-32x32.png?v=4" type="image/png" sizes="32x32">
+<link rel="icon" href="../favicon-16x16.png?v=4" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=4" sizes="180x180">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#1557d6">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="preload" as="image" href="../assets/img/bg-sky.webp" type="image/webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://lingdongyungw.com/"},{"@type":"ListItem","position":2,"name":"知识中心","item":"https://lingdongyungw.com/blog/"},{"@type":"ListItem","position":3,"name":"Windows、Mac、安卓及 iPhone 网络连接指南","item":"https://lingdongyungw.com/blog/device-setup-windows-mac-android-ios"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Windows、Mac、安卓及 iPhone 网络连接指南","description":"分别说明在 Windows、macOS、Android 和 iPhone 上连接灵动云的步骤和各系统特有的设置：权限授权、后台保活、系统代理与 TUN，以及多设备共用的注意事项。","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"zh-CN","author":{"@type":"Organization","name":"灵动云测评","url":"https://lingdongyungw.com/"},"publisher":{"@type":"Organization","name":"灵动云测评","url":"https://lingdongyungw.com/"},"mainEntityOfPage":"https://lingdongyungw.com/blog/device-setup-windows-mac-android-ios"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Windows、Mac、安卓及 iPhone 网络连接指南","description":"分别说明在 Windows、macOS、Android 和 iPhone 上连接灵动云的步骤和各系统特有的设置：权限授权、后台保活、系统代理与 TUN，以及多设备共用的注意事项。","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"zh-CN","author":{"@type":"Organization","name":"灵动云","url":"https://lingdongyungw.com/"},"publisher":{"@type":"Organization","name":"灵动云官网","url":"https://lingdongyungw.com/"},"mainEntityOfPage":"https://lingdongyungw.com/blog/device-setup-windows-mac-android-ios"}</script>
 </head><body class="sky">
 <a class="skip" href="#main">跳到正文</a>
-<div class="notice" role="note">本站由个人站长运营，是第三方测评站，不是灵动云官方网站。页面中的注册与购买按钮为推广链接，你通过它购买时本站可能获得佣金，价格不受影响。</div>
+<div class="notice" role="note">本站是灵动云官方网站。注册与购买按钮带有推广参数，价格不受影响；账号、订单与售后在灵动云用户中心办理。</div>
 <header class="top"><div class="wrap bar">
-<a class="logo" href="../" aria-label="灵动云测评首页" title="返回灵动云测评首页"><svg class="mark" viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="灵动云测评 LOGO"><circle cx="32" cy="32" r="32" fill="#6a3de8"/><path fill="#fff" d="M15,26.58L23.09,26.58 23.09,40.69C24.95,39.31 26.24,38.31 26.98,37.7 27.14,39.71 27.37,41.41 27.66,42.79 24.15,45.06 21.66,47.03 20.2,48.71L17.65,45.34C18.22,44.6,18.51,43.64,18.51,42.44L18.51,31.05 15,31.05 15,26.58z M30.49,22.07L33.38,30.16 29.04,31.57C28.1,28.79,27.11,26.06,26.08,23.38L30.49,22.07z M44.42,21.8L48.69,23.38 44.9,31.81 41.02,30.09C42.05,27.82,43.18,25.05,44.42,21.8z M26.84,16.77L47.93,16.77 47.93,21.18 39.88,21.18 39.88,32.95 49,32.95 49,37.35 39.88,37.35 39.88,48.98 34.86,48.98 34.86,37.35 25.15,37.35 25.15,32.95 34.86,32.95 34.86,21.18 26.84,21.18 26.84,16.77z M20.92,15.02C22.5,17.15,24,19.28,25.43,21.42L21.06,24.1C19.96,22.11,18.57,19.85,16.89,17.32L20.92,15.02z"/></svg><span>灵动云测评</span></a>
+<a class="logo" href="../" aria-label="灵动云官网首页" title="返回灵动云官网首页"><img class="mark" src="../assets/img/lingdongyun-logo.png" alt="灵动云品牌图标" width="36" height="36"><span>灵动云官网</span></a>
 <nav class="nav" aria-label="主导航"><a href="../">首页</a><a href="../pricing">套餐价格</a><a href="../clients">客户端</a><a href="../blog/airport-guide-2026-2027">选购指南</a><a href="../blog/" class="on" aria-current="page">知识中心</a><a href="../nodes">节点线路</a><a href="../faq">帮助中心</a></nav>
 <div class="acts"><a class="btn ghost" href="../pricing">查看套餐</a><a class="btn primary" href="https://varnexa.lingdongaff.com/#/?code=PfgSERFW" target="_blank" rel="sponsored nofollow noopener">立即注册</a></div>
 </div></header>
 <nav class="crumb wrap" aria-label="面包屑"><a href="../">首页</a> › <a href="../blog/">知识中心</a> › <span>Windows、Mac、安卓及 iPhone 网络连接指南</span></nav>
 <main id="main"><div class="wrap prose"><article><h1>Windows、Mac、安卓及 iPhone 网络连接指南</h1>
-<div class="meta">发布于 <time datetime="2026-12-18">2026-12-18</time> · 更新于 <time datetime="2026-12-18">2026-12-18</time> · 作者：灵动云测评站长 · 第三方测评</div>
+<div class="meta">发布于 <time datetime="2026-12-18">2026-12-18</time> · 更新于 <time datetime="2026-12-18">2026-12-18</time> · 作者：灵动云</div>
 <p>四个平台的连接流程大体相同，但每个系统都有一两处容易卡住的设置。下面按系统分别说明。</p>
 <h2>Windows</h2>
 <ol><li>在用户中心下载 Windows 版官方客户端并安装。</li><li>用灵动云账号登录，选择节点，点击连接。</li></ol>
@@ -48,15 +47,15 @@
 <p>打开<a href="../speedtest">网络速测</a>，看连通性检测里的站点是否变为可连通。</p>
 <h2>资料来源</h2><ul class="src"><li><a href="../download">灵动云客户端下载说明</a></li><li><a href="../subscription">灵动云订阅申请条件</a></li></ul>
 <h2>相关内容</h2><ul><li><a href="../download">客户端获取方式</a></li><li><a href="../guide">使用教程</a></li><li><a href="../blog/lingdongyun-troubleshooting">连接异常与网络故障排查指南</a></li></ul>
-<p class="note">本文由第三方测评站撰写，本站含灵动云的推广链接。文中关于灵动云的数据来自站长实测或品牌方资料，已分别注明日期与局限。请遵守你所在地的法律法规。</p>
+<p class="note">本文由灵动云官网发布。文中的测试数据来自本站在特定时间和条件下的测试，已分别注明日期与局限。请遵守你所在地的法律法规。</p>
 </article></div></main>
 <footer class="foot"><div class="wrap fgrid fgrid5">
 <nav aria-label="套餐与订阅"><h4>套餐与订阅</h4><a href="../pricing">套餐价格</a><a href="../subscription">订阅申请条件</a><a href="../blog/lingdongyun-coupon">优惠码说明</a><a href="../refund">退款怎么申请</a></nav>
 <nav aria-label="客户端与教程"><h4>客户端与教程</h4><a href="../download">客户端获取方式</a><a href="../clients">第三方客户端兼容</a><a href="../guide">使用教程</a><a href="../speedtest">在线网络速测</a></nav>
 <nav aria-label="知识中心"><h4>知识中心</h4><a href="../blog/">全部专题文章</a><a href="../blog/airport-guide-2026-2027">2026–2027 年度机场选购指南</a><a href="../blog/lingdongyun-review">灵动云怎么样</a><a href="../blog/lingdongyun-troubleshooting">故障排查指南</a></nav>
 <nav aria-label="实测与验证"><h4>实测与验证</h4><a href="../nodes">节点地区与线路</a><a href="../verify">IP 质量与验证资料</a><a href="../records">实测记录</a><a href="../status">可用性快照</a><a href="../announcements">更新记录</a></nav>
-<nav aria-label="关于本站"><h4>关于本站</h4><a href="../about">本站说明与推广披露</a><a href="../faq">常见问题</a><a href="../contact">灵动云客服渠道</a><a href="../terms">使用条款</a><a href="../privacy">隐私政策</a></nav>
-</div><div class="wrap fine"><a class="logo" href="../"><svg class="mark" viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="灵动云测评 LOGO"><circle cx="32" cy="32" r="32" fill="#6a3de8"/><path fill="#fff" d="M15,26.58L23.09,26.58 23.09,40.69C24.95,39.31 26.24,38.31 26.98,37.7 27.14,39.71 27.37,41.41 27.66,42.79 24.15,45.06 21.66,47.03 20.2,48.71L17.65,45.34C18.22,44.6,18.51,43.64,18.51,42.44L18.51,31.05 15,31.05 15,26.58z M30.49,22.07L33.38,30.16 29.04,31.57C28.1,28.79,27.11,26.06,26.08,23.38L30.49,22.07z M44.42,21.8L48.69,23.38 44.9,31.81 41.02,30.09C42.05,27.82,43.18,25.05,44.42,21.8z M26.84,16.77L47.93,16.77 47.93,21.18 39.88,21.18 39.88,32.95 49,32.95 49,37.35 39.88,37.35 39.88,48.98 34.86,48.98 34.86,37.35 25.15,37.35 25.15,32.95 34.86,32.95 34.86,21.18 26.84,21.18 26.84,16.77z M20.92,15.02C22.5,17.15,24,19.28,25.43,21.42L21.06,24.1C19.96,22.11,18.57,19.85,16.89,17.32L20.92,15.02z"/></svg><span>灵动云测评</span></a>
-<p>本站由个人站长运营，是第三方测评站，与灵动云品牌方无隶属关系，"灵动云"名称与标识归其权利人所有。页面中的注册与购买按钮为推广链接。价格与资料核对于 2026-12-09，页面更新于 2026-12-18，实际以灵动云结算页为准。测试数据是特定时间和条件下的结果，速度与可用性不作保证。请遵守你所在国家或地区的法律法规。</p></div></footer>
+<nav aria-label="关于本站"><h4>关于本站</h4><a href="../about">关于本站</a><a href="../faq">常见问题</a><a href="../contact">灵动云客服渠道</a><a href="../terms">使用条款</a><a href="../privacy">隐私政策</a></nav>
+</div><div class="wrap fine"><a class="logo" href="../"><img class="mark" src="../assets/img/lingdongyun-logo.png" alt="灵动云品牌图标" width="36" height="36"><span>灵动云官网</span></a>
+<p>本站是灵动云官方网站。价格与资料核对于 2026-12-09，页面更新于 2026-12-18，实际以灵动云结算页为准。测试数据是特定时间和条件下的结果，速度与可用性不作保证。Clash、FlClash、Shadowrocket 等第三方客户端是各自开发者的产品，不是灵动云开发的，灵动云与它们没有合作或认证关系。请遵守你所在国家或地区的法律法规。</p></div></footer>
 
 </body></html>

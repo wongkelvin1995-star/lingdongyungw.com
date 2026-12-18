@@ -1,7 +1,7 @@
 {
-  "name": "灵动云测评",
-  "short_name": "灵动云测评",
-  "description": "个人站长运营的灵动云第三方测评站，页面含推广链接。",
+  "name": "灵动云官网",
+  "short_name": "灵动云官网",
+  "description": "灵动云官方网站：套餐价格、客户端获取方式、节点与线路说明、订阅申请条件和带日期的实测记录。",
   "lang": "zh-CN",
   "start_url": "/",
   "display": "browser",

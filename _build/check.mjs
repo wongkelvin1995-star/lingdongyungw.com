@@ -99,16 +99,33 @@ info.externalLinks = [...external];
 // 注册入口
 const REG = 'https://varnexa.lingdongaff.com/#/?code=PfgSERFW';
 for (const p of indexable) if (!p.html.includes(REG)) fail(`${p.f} 缺少注册入口`);
-// 推广披露：每个页面必须有第三方声明，每个推广链接必须带 sponsored
-const NOTICE = '本站由个人站长运营，是第三方测评站，不是灵动云官方网站';
+// 站点声明：每个页面必须有官网声明横幅和页脚的第三方客户端说明，每个带推广参数的注册链接必须带 sponsored
+const NOTICE = '本站是灵动云官方网站。注册与购买按钮带有推广参数，价格不受影响；账号、订单与售后在灵动云用户中心办理。';
+const FOOT_CLIENTS = 'Clash、FlClash、Shadowrocket 等第三方客户端是各自开发者的产品，不是灵动云开发的，灵动云与它们没有合作或认证关系';
+// 旧的第三方测评站口径不得残留（"第三方客户端 / 第三方订阅 / 第三方工具"指 Clash 等客户端，不在此列）
+const STALE = /第三方测评|个人站长|站长|不是灵动云官方网站|非官方|测评对象|归其权利人所有/g;
 for (const p of real) {
-  if (!p.html.includes(NOTICE)) fail(`${p.f} 缺少第三方声明横幅`);
-  if (!p.html.includes('与灵动云品牌方无隶属关系')) fail(`${p.f} 页脚缺少无隶属关系声明`);
+  if (!p.html.includes(`<div class="notice" role="note">${NOTICE}</div>`)) fail(`${p.f} 缺少官网声明横幅`);
+  if (!p.html.includes(FOOT_CLIENTS)) fail(`${p.f} 页脚缺少第三方客户端说明`);
   for (const m of p.html.matchAll(/<a\b[^>]*lingdongaff\.com[^>]*>/g)) if (!/rel="sponsored nofollow noopener"/.test(m[0])) fail(`${p.f} 推广链接缺少 sponsored 标注`);
-  if (/官网|官方网站/.test(p.title) || p.h1s.some(h => /官网|官方网站/.test(h))) fail(`${p.f} 标题或 H1 含"官网"`);
+  for (const m of p.html.matchAll(STALE)) fail(`${p.f} 残留旧口径"${m[0]}"：…${p.html.slice(Math.max(0, m.index - 12), m.index + m[0].length + 12).replace(/\s+/g, ' ')}…`);
+  if (!p.html.includes('<meta property="og:site_name" content="灵动云官网">')) fail(`${p.f} 的站点名称不是"灵动云官网"`);
 }
-if (!read('index.html').includes('不是。本站是个人站长运营的第三方测评站')) fail('首页 FAQ 缺少"不是官网"的回答');
-if (/"@type":\s*"Organization",\s*"@id"/.test(read('index.html'))) fail('首页仍有以灵动云身份声明的 Organization 结构化数据');
+for (const f of ['site.webmanifest', 'sitemap.xml', 'robots.txt']) for (const m of read(f).matchAll(STALE)) fail(`${f} 残留旧口径"${m[0]}"`);
+{
+  const home = real.find(p => p.f === 'index.html');
+  if (!home.title.startsWith('灵动云官网')) fail('首页标题不是以"灵动云官网"开头');
+  if (!home.h1s.some(h => h.includes('灵动云官网'))) fail('首页 H1 不含"灵动云官网"');
+  if (!home.html.includes('是。本站是灵动云官方网站')) fail('首页 FAQ 缺少"是。本站是灵动云官方网站"的回答');
+  if (!read('faq.html').includes('是。本站是灵动云官方网站')) fail('常见问题页缺少"是。本站是灵动云官方网站"的回答');
+}
+// "官网/官方"只针对灵动云品牌：不得把第三方客户端写成灵动云的官方、合作或认证产品
+for (const p of real) {
+  const t = p.html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '');
+  for (const m of t.matchAll(/[^。；\n]{0,24}(?:合作关系|合作伙伴|官方合作|战略合作|授权合作|合作或认证|合作、授权)[^。；\n]{0,12}/g)) if (!/(不是|没有|不存在|不得)/.test(m[0])) fail(`${p.f} 出现未否定的合作表述：${m[0].trim()}`);
+}
+// 本次改动没有新增 Organization 实体声明；评分类结构化数据的检查见下文
+if (/"@type":\s*"Organization",\s*"@id"/.test(read('index.html'))) fail('首页出现了未经确认的 Organization 实体结构化数据');
 
 // 结构化数据与可见内容一致：FAQPage 的问题必须出现在页面可见文本里
 for (const p of real) for (const m of p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
@@ -158,7 +175,7 @@ for (const p of real) {
   if (!idx.includes('<noscript><style>.intro{display:none}</style></noscript>')) fail('开场动画缺少无脚本兜底');
   if (!/prefers-reduced-motion:reduce\)\{\.intro\{display:none\}/.test(css)) fail('开场动画缺少减少动效兜底');
   if (!/animation:introOut/.test(css)) fail('开场动画不会自动结束');
-  if (/class="intro"[\s\S]*?lingdongyun-logo/.test(idx.slice(0, idx.indexOf('<header')))) fail('开场动画使用了灵动云品牌图标');
+  if (!/class="intro"[\s\S]*?<img class="mark" src="assets\/img\/lingdongyun-logo\.png" alt="灵动云品牌图标" width="92" height="92">/.test(idx.slice(0, idx.indexOf('<header')))) fail('开场动画缺少灵动云品牌图标');
   for (const p of real) if (p.f !== 'index.html' && /class="sky fp"|fullpage\.js|class="intro"/.test(p.html)) fail(`${p.f} 不应带首页的整屏或开场效果`);
   for (const p of real) if (!/<body class="sky( fp)?">/.test(p.html) || !/rel="preload" as="image" href="[^"]*bg-sky\.webp"/.test(p.html)) fail(`${p.f} 缺少背景图设置`);
 }
@@ -248,7 +265,8 @@ for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) {
 }
 
 // 9/10. 禁用与需复核的表述
-const BANNED = ['我们', '品牌官网', '品牌方运营', '品牌方自测', '自测', '由灵动云撰写', '行业第一', '年度最佳', '顶级机场', '永不掉线', '100% 解锁', '无限流量', '无限带宽', '不限速'];
+// 2026-12-18 站点改为官网定位后，去掉了原先用来强制第三方口径的"品牌官网 / 品牌方运营 / 品牌方自测 / 自测 / 由灵动云撰写"
+const BANNED = ['我们', '行业第一', '年度最佳', '顶级机场', '永不掉线', '100% 解锁', '无限流量', '无限带宽', '不限速'];
 const allowCtx = { '永不掉线': /"永不掉线"/, '100% 解锁': /"100% 解锁"/ }; // 仅允许作为反例被引用
 info.bannedHits = [];
 for (const p of real) { const t = p.main.replace(/<[^>]+>/g, ''); for (const b of BANNED) if (t.includes(b) && !(allowCtx[b] && allowCtx[b].test(t))) { info.bannedHits.push([p.f, b]); fail(`${p.f} 含禁用表述"${b}"`); } }
@@ -271,15 +289,17 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
-const urls = [...indexable.map(p => '/' + clean(p.f)), '/sitemap.xml', '/robots.txt', '/assets/style.css', '/assets/speedtest.js', '/favicon.ico', '/favicon.svg', '/favicon-16x16.png', '/favicon-32x32.png', '/favicon-48x48.png', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/site.webmanifest', '/assets/img/lingdongyun-logo.png', '/' + info.indexNowKeyFile];
+const urls = [...indexable.map(p => '/' + clean(p.f)), '/sitemap.xml', '/robots.txt', '/assets/style.css', '/assets/speedtest.js', '/favicon.ico', '/favicon-16x16.png', '/favicon-32x32.png', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/site.webmanifest', '/assets/img/lingdongyun-logo.png', '/' + info.indexNowKeyFile];
 // 图标与旧 Logo 残留
-try { const mf = JSON.parse(read('site.webmanifest')); for (const ic of mf.icons) if (!exists(ic.src.slice(1))) fail(`manifest 图标不存在：${ic.src}`); } catch { fail('site.webmanifest 无法解析'); }
+try { const mf = JSON.parse(read('site.webmanifest')); for (const ic of mf.icons) if (!exists(ic.src.slice(1))) fail(`manifest 图标不存在：${ic.src}`); if (mf.name !== '灵动云官网' || mf.short_name !== '灵动云官网') fail('site.webmanifest 的名称不是"灵动云官网"'); } catch { fail('site.webmanifest 无法解析'); }
+for (const f of ['favicon.svg', 'favicon-48x48.png']) if (exists(f)) fail(`旧的"评"字图标文件仍然存在：${f}`);
 for (const p of real) {
   if (/assets\/logo\.svg|favicon-32\.png|viewBox="0 0 32 24"/.test(p.html)) fail(`${p.f} 残留旧 Logo 引用`);
   if (!/rel="icon" href="[^"]*favicon\.ico\?v=\d+"/.test(p.html) || !/rel="apple-touch-icon"/.test(p.html) || !/rel="manifest"/.test(p.html)) fail(`${p.f} 图标引用不完整`);
-  if ((p.html.match(/aria-label="灵动云测评 LOGO"/g) || []).length !== 2) fail(`${p.f} 页眉或页脚缺少站点标识`);
-  // 站点自己的标识位置不得使用灵动云的品牌图标
-  if (/<a class="logo"[^>]*>(?:(?!<\/a>)[\s\S])*lingdongyun-logo/.test(p.html) || /rel="(?:icon|apple-touch-icon)"[^>]*lingdongyun-logo/.test(p.html)) fail(`${p.f} 站点标识位置使用了灵动云品牌图标`);
+  // 页眉与页脚的站点标识：灵动云品牌图标 + 站点名称
+  if ((p.html.match(/<a class="logo"[^>]*><img class="mark" src="[^"]*assets\/img\/lingdongyun-logo\.png" alt="灵动云品牌图标" width="36" height="36"><span>灵动云官网<\/span><\/a>/g) || []).length !== 2) fail(`${p.f} 页眉或页脚缺少站点标识`);
+  // 旧的"评"字标识与已删除的图标文件不得残留
+  if (/aria-label="灵动云测评 LOGO"|<svg class="mark"|favicon\.svg|favicon-48x48/.test(p.html)) fail(`${p.f} 残留旧的"评"字标识或已删除的图标引用`);
 }
 let ok200 = 0;
 for (const u of urls) { const r = await fetch(base + u, { redirect: 'manual' }); if (r.status === 200) ok200++; else fail(`HTTP ${r.status}：${u}`); await r.arrayBuffer(); }

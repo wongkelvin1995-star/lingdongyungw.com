@@ -1,8 +1,8 @@
 // 实测记录数据。新增一次测试：复制一个 {...} 块，改日期和内容，然后运行 node _build/build.mjs。
-// source 请如实填写：站长实测 / 品牌方提供。note 写明测试条件与局限。img: [文件名, alt, 宽, 高]
+// source 请如实填写：本站实测 / 灵动云自检。note 写明测试条件与局限。img: [文件名, alt, 宽, 高]
 export const RECORDS = [
   {
-    date: '', time: '凌晨 01:08–01:15（日期未注明，非高峰时段）', source: '站长实测',
+    date: '', time: '凌晨 01:08–01:15（日期未注明，非高峰时段）', source: '本站实测',
     title: '四地区节点 Cloudflare Speed Test：下载 57.5–104 Mbps',
     summary: '使用 Cloudflare Speed Test 依次测试新加坡、日本、美国、香港四个节点，数值为 90 分位下载与上传速度。',
     img: ['lingdongyun-speedtest-4-nodes.png', '灵动云新加坡、日本、美国、香港四节点 Cloudflare Speed Test 测速图：下载、上传、延迟、抖动与丢包', 2880, 3112],
@@ -18,14 +18,14 @@ export const RECORDS = [
     note: '测试在凌晨进行，不是晚高峰，原图未注明日期、测试地点和运营商。评分为 Cloudflare Speed Test 自动给出。香港节点丢包率未测出，游戏与视频通话评分偏低。',
   },
   {
-    date: '2026-11-30', time: '', source: '品牌方提供',
-    title: '品牌方连通性检测：17 项服务可连通',
-    summary: '品牌方提供的一次连通性检测，17/17 项服务可连通。',
+    date: '2026-11-30', time: '', source: '灵动云自检',
+    title: '灵动云连通性自检：17 项服务可连通',
+    summary: '灵动云的一次连通性自检，17/17 项服务可连通。',
     points: ['Google、YouTube、GitHub、Cloudflare、Claude、ChatGPT、WeChat、Spotify、TikTok、Twitch、Apple TV+、Apple Music、YouTube Music、Gemini、Hugging Face、Meta AI、Perplexity'],
-    note: '数据来自品牌方，本站未独立复测，未注明测试节点。只代表当次检测能否连通，不等于能注册账号或使用付费功能。',
+    note: '这是灵动云自己的一次检测，不是第三方机构的测试，之后没有复测，也未注明测试节点。只代表当次检测能否连通，不等于能注册账号或使用付费功能。',
   },
   {
-    date: '2026-11-29', time: '北京时间 20:00–21:00（晚高峰）', source: '站长实测',
+    date: '2026-11-29', time: '北京时间 20:00–21:00（晚高峰）', source: '本站实测',
     title: '晚高峰 60 节点延迟：全部有响应，平均 41.8 ms',
     img: ['lingdongyun-node-latency-2026-11-29.png', '灵动云 60 个节点延迟实测图，2026-11-29 北京时间 20:00–21:00 晚高峰，平均延迟 41.8 ms，全部节点有响应', 1919, 2048],
     summary: '官方客户端显示的节点延迟读数。60 个节点 0 超时，最低 10 ms（新加坡4），最高 103 ms（美国7）。',
@@ -49,7 +49,7 @@ export const RECORDS = [
     note: '测试地点为中国，未注明省市与运营商。读数是客户端显示的延迟，不含带宽与下载速度，也不代表长期结果。',
   },
   {
-    date: '2026-11-10', time: '北京时间 10:54', source: '站长实测',
+    date: '2026-11-10', time: '北京时间 10:54', source: '本站实测',
     title: '日本5 节点测速：下载 191.43 Mbps，上传 2.17 Mbps',
     summary: '使用 IPCheck.ing（Cloudflare 测速，东京服务器）测试日本5 节点，出口位于日本千叶县船桥市（AS45691）。',
     tables: [{

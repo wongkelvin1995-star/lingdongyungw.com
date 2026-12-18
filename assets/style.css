@@ -74,8 +74,8 @@ main img{max-width:100%}
 .hero .hero-art p{max-width:none;margin:0;font-size:13px;line-height:1.6;color:var(--mut)}
 .hero .hero-art p b{font-size:15px;color:var(--ink)}
 @media(max-width:880px){.hero.has-brand .wrap{flex-direction:column-reverse;align-items:flex-start;gap:18px}.hero-art{width:auto;display:flex;align-items:center;gap:14px;text-align:left}.hero-art .ring{width:92px;height:92px;margin:0;flex:none}.hero-art img{width:60px}}
-.logo{gap:9px}.logo svg.mark{width:36px;height:36px;flex:none;display:block}.fine .logo svg.mark{width:28px;height:28px}
-@media(max-width:880px){.top .logo svg.mark{width:32px;height:32px}}
+.logo{gap:9px}.logo .mark{width:36px;height:36px;flex:none;display:block;object-fit:contain}.fine .logo .mark{width:28px;height:28px}
+@media(max-width:880px){.top .logo .mark{width:32px;height:32px}}
 .bento{display:grid;gap:20px;grid-template-columns:repeat(3,1fr)}.bento .w2{grid-column:span 2}
 .fb{display:flex;flex-direction:column}.fb .pill{margin:0 0 12px;align-self:flex-start}.fb h3{margin-bottom:8px}.fb p{flex:1}.fb a{font-size:15px;font-weight:600}
 .faq-nav{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}.faq-nav a{border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:14px;background:#fff;color:var(--ink)}.faq-nav a:hover{border-color:var(--b);color:var(--b);text-decoration:none}
@@ -111,7 +111,7 @@ html.fp-on .fp-dots{display:flex;flex-direction:column;gap:9px;position:fixed;ri
 /* 开场动画：纯 CSS 自动结束，脚本只负责"点击跳过"和"每次会话只播一次" */
 .intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;background:#eef0ff url(img/bg-sky.webp) center/cover no-repeat;animation:introOut .7s ease 2.1s forwards;cursor:pointer}
 .intro-in{display:flex;flex-direction:column;align-items:center;gap:12px}
-.intro svg.mark{width:92px;height:92px;animation:introPop .9s cubic-bezier(.2,.9,.3,1.25) both;filter:drop-shadow(0 14px 28px rgba(90,60,220,.3))}
+.intro .mark{width:92px;height:92px;object-fit:contain;animation:introPop .9s cubic-bezier(.2,.9,.3,1.25) both;filter:drop-shadow(0 14px 28px rgba(90,60,220,.3))}
 .intro b{font-size:46px;letter-spacing:.14em;color:var(--ink);animation:introUp .8s .25s both}
 .intro span{font-size:15px;color:var(--mut);letter-spacing:.1em;animation:introUp .8s .5s both}
 .intro i{font-style:normal;font-size:12.5px;color:#8b93b5;margin-top:22px;animation:introUp .8s 1s both}
@@ -119,7 +119,7 @@ html.fp-on .fp-dots{display:flex;flex-direction:column;gap:9px;position:fixed;ri
 @keyframes introPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @keyframes introUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
-@media(max-width:560px){.intro b{font-size:34px}.intro svg.mark{width:72px;height:72px}}
+@media(max-width:560px){.intro b{font-size:34px}.intro .mark{width:72px;height:72px}}
 @media(prefers-reduced-motion:reduce){.intro{display:none}}
 /* === 内页：背景图上的阅读底板 === */
 body.sky main>.wrap.prose{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:18px;padding:22px 36px 34px;margin-top:16px;box-shadow:0 10px 34px rgba(70,80,160,.1)}

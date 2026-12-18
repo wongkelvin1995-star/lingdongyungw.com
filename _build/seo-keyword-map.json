@@ -1,15 +1,15 @@
 [
   {
     "url": "https://lingdongyungw.com/",
-    "title": "灵动云机场测评 2026–2027｜套餐价格、客户端与 VPN 梯子选购指南",
-    "h1": "2026–2027 灵动云机场测评｜年度机场选购指南与 VPN 梯子知识中心",
+    "title": "灵动云官网 2026–2027｜套餐价格、客户端与 VPN 梯子选购指南",
+    "h1": "2026–2027 灵动云官网｜年度机场选购指南与 VPN 梯子知识中心",
     "primaryKeyword": "灵动云机场",
     "secondaryKeywords": [
       "灵动云",
       "灵动云VPN",
-      "灵动云测评"
+      "灵动云官网"
     ],
-    "intent": "品牌信息与测评"
+    "intent": "品牌官网首页"
   },
   {
     "url": "https://lingdongyungw.com/pricing",
@@ -154,11 +154,13 @@
   },
   {
     "url": "https://lingdongyungw.com/about",
-    "title": "本站说明与推广披露｜灵动云测评",
-    "h1": "本站说明与推广披露",
-    "primaryKeyword": "灵动云测评站说明",
-    "secondaryKeywords": [],
-    "intent": "站点披露"
+    "title": "关于本站｜灵动云官网的站点定位、站点体系与内容原则",
+    "h1": "关于本站",
+    "primaryKeyword": "灵动云官网说明",
+    "secondaryKeywords": [
+      "关于灵动云"
+    ],
+    "intent": "站点说明"
   },
   {
     "url": "https://lingdongyungw.com/contact",
@@ -184,17 +186,17 @@
   },
   {
     "url": "https://lingdongyungw.com/terms",
-    "title": "本站使用条款｜灵动云测评",
+    "title": "本站使用条款｜灵动云官网",
     "h1": "本站使用条款",
-    "primaryKeyword": "灵动云测评使用条款",
+    "primaryKeyword": "灵动云官网使用条款",
     "secondaryKeywords": [],
     "intent": "站点政策"
   },
   {
     "url": "https://lingdongyungw.com/privacy",
-    "title": "本站隐私政策｜灵动云测评如何处理访问数据",
+    "title": "本站隐私政策｜灵动云官网如何处理访问数据",
     "h1": "本站隐私政策",
-    "primaryKeyword": "灵动云测评隐私政策",
+    "primaryKeyword": "灵动云官网隐私政策",
     "secondaryKeywords": [],
     "intent": "站点政策"
   },
@@ -312,12 +314,12 @@
   },
   {
     "url": "https://lingdongyungw.com/blog/lingdongyun-review",
-    "title": "灵动云怎么样？优点、不足与适合人群｜第三方测评",
+    "title": "灵动云怎么样？优点、不足与适合人群",
     "h1": "灵动云怎么样？优点、不足与适合人群",
     "primaryKeyword": "灵动云怎么样",
     "secondaryKeywords": [
-      "灵动云测评",
-      "灵动云评价"
+      "灵动云评价",
+      "灵动云优缺点"
     ],
     "intent": "信息型文章"
   },

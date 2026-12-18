@@ -1,5 +1,5 @@
 import { experienceSection, faqSection, ctaSection, homeFaqLd } from './homefaq.mjs';
-import { SITE, TODAY, PRICE_DATE, PLANS, CYCLES, CHUANYUN, COUPON, SUB_THRESHOLD, WEBSITE, SITE_NAME, LOGO, money, total, perMonth, yearly, reg, brandChip } from './lib.mjs';
+import { SITE, TODAY, PRICE_DATE, PLANS, CYCLES, CHUANYUN, COUPON, SUB_THRESHOLD, WEBSITE, SITE_NAME, LOGO, LOGO_SIZE, money, total, perMonth, yearly, reg, brandChip } from './lib.mjs';
 
 export function home(articles) {
   const fu = PLANS[0];
@@ -14,19 +14,19 @@ export function home(articles) {
     `<tr><td><b>${CHUANYUN.name}</b></td><td>${CHUANYUN.gb} GB / ${CHUANYUN.days} 天</td><td>仅年付</td><td>无月付</td><td>${money(CHUANYUN.yearly)}<small>折合 ${cyPm}/月</small></td><td>IPLC</td><td>1x</td><td>不限台数</td><td>未达门槛</td></tr>`;
 
   const body = `
-<section class="hero has-brand"><div class="wrap"><div class="hero-text"><span class="tag">个人站长运营 · 第三方测评 · 更新于 ${TODAY}</span>
-<h1>2026–2027 灵动云机场测评｜年度机场选购指南与 VPN 梯子知识中心</h1>
+<section class="hero has-brand"><div class="wrap"><div class="hero-text"><span class="tag">灵动云官方网站 · 更新于 ${TODAY}</span>
+<h1>2026–2027 灵动云官网｜年度机场选购指南与 VPN 梯子知识中心</h1>
 <h2 class="hero-sub">科学上网、Clash 订阅、跨境网络连接与多设备梯子工具的一站式参考</h2>
-<p>灵动云（LingDongYun）是 2026 年 7 月成立的网络加速服务品牌。本站是个人站长运营的第三方测评站，整理它全部套餐的实付价格、官方客户端的获取方式、节点与专线说明、第三方订阅的申请条件，以及带日期的实测数据。</p>
+<p>灵动云（LingDongYun）是 2026 年 7 月成立的网络加速服务品牌。这里是灵动云官方网站，提供全部套餐的实付价格、官方客户端的获取方式、节点与专线说明、第三方订阅的申请条件，以及带日期的实测数据。</p>
 <div class="row"><a class="btn primary lg" href="@/pricing.html">查看套餐价格 ›</a>${reg('前往灵动云注册（推广链接）', 'btn lg')}</div></div>
-<div class="hero-art"><div class="ring"><img src="@/assets/img/lingdongyun-logo.png" alt="灵动云（LingDongYun）品牌标识" width="188" height="191"></div><p><b>测评对象：灵动云 LingDongYun</b><br>标识归其权利人所有，本站不是其官方网站</p></div>
+<div class="hero-art"><div class="ring"><img src="@/assets/img/lingdongyun-logo.png" alt="灵动云（LingDongYun）品牌标识" width="188" height="191"></div><p><b>灵动云 LingDongYun</b><br>IEPL / IPLC 专线网络加速服务 · 2026 年 7 月成立</p></div>
 </div></section>
 
 <section id="intro"><div class="wrap"><h2>灵动云是什么，本站能帮你弄清什么</h2><p class="sub">搜索"灵动云"的人，通常想先弄清下面四件事。</p>
 <div class="grid g2">
 <div class="card"><h3>服务内容</h3><p>灵动云提供基于 IEPL 与 IPLC 专线的跨境网络加速，也就是常说的机场或 VPN 梯子服务。共 60 个节点，分布在香港、台湾、日本、新加坡和美国，全部按 1 倍流量计费。优点和不足见<a href="@/blog/lingdongyun-review.html">灵动云怎么样</a>。</p></div>
 <div class="card"><h3>价格</h3><p>周期套餐月付 ${money(fu.monthly)} 起（拂风，${fu.gb} GB/月）。年付一次付 ${money(fuYear)}，折合 ${money(fuYearPm)}/月。完整六种周期见<a href="@/pricing.html">套餐价格</a>。</p></div>
-<div class="card"><h3>怎么用</h3><p>默认通过灵动云官方客户端使用，支持 Windows、macOS 和 Android，登录账号即可连接；iOS 使用 Nextin 客户端。客户端只在灵动云官网提供，本站不提供下载，获取方式见<a href="@/download.html">客户端获取方式</a>。</p></div>
+<div class="card"><h3>怎么用</h3><p>默认通过灵动云官方客户端使用，支持 Windows、macOS 和 Android，登录账号即可连接；iOS 使用 Nextin 客户端。安装包只在登录后的灵动云用户中心提供，本站页面不放安装包，获取方式见<a href="@/download.html">客户端获取方式</a>。</p></div>
 <div class="card"><h3>能不能用 Clash</h3><p>第三方订阅链接需要申请：年付且实付满 ${money(SUB_THRESHOLD)} 的用户可以向客服申请，资格由客服确认。条件见<a href="@/subscription.html">订阅申请条件</a>。</p></div>
 </div></div></section>
 
@@ -47,7 +47,7 @@ export function home(articles) {
 <div class="card feat"><div class="ic">≡</div><h3>带日期的实测</h3><p>本站的测试注明日期、条件和局限，表现不好的结果同样写出。</p></div>
 </div></div></section>
 
-<section class="alt" id="annual-guide"><div class="wrap"><h2>2026–2027 年度机场选购指南</h2><p class="sub">这是一份选购方法，不是排行榜。本站含灵动云的推广链接，有利益关系，所以不做排名。</p>
+<section class="alt" id="annual-guide"><div class="wrap"><h2>2026–2027 年度机场选购指南</h2><p class="sub">这是一份选购方法，不是排行榜。本站是灵动云自己的站点，由一家服务商给同行排名没有公信力，所以不做机场排名。</p>
 <p>选机场时值得逐项核对的是：线路类型是否写明、流量倍率是否统一、晚高峰是否有带日期的测试、长周期预付的风险，以及客户端和订阅的获取条件。每一项怎么查、怎么判断，写在<a href="@/blog/airport-guide-2026-2027.html">2026–2027 年度机场推荐：如何选择适合自己的网络服务</a>里；评估工具本身的标准见<a href="@/blog/proxy-tool-evaluation-2027.html">2027 年度梯子工具选购与评估标准</a>。</p></div></section>
 
 <section id="vpn"><div class="wrap"><h2>VPN 与科学上网服务介绍</h2><p class="sub">"机场""VPN""梯子"说的常常是同一类服务，但技术上并不相同。</p>
@@ -64,7 +64,7 @@ export function home(articles) {
 <section id="lines"><div class="wrap"><h2>IEPL 与 IPLC 专线技术介绍</h2><p class="sub">两者都是运营商提供的跨境专线，流量不经过公共互联网的国际出口。</p>
 <p>IPLC 是传统的点对点国际专线，IEPL 是基于以太网的国际专线，对使用者来说，两者的共同点是路径固定、晚高峰受公网拥堵的影响较小。灵动云的周期套餐使用 IEPL 专线并配合 BGP 调度，穿云使用 IPLC 专线。专线不等于不会波动：出口带宽和落地机房同样影响速度。两种专线的区别和判断方法见<a href="@/blog/iepl-vs-iplc.html">IEPL 与 IPLC 专线有什么区别</a>。</p></div></section>
 
-<section class="alt" id="nodes"><div class="wrap"><h2>节点地区及网络连接说明</h2><p class="sub">下表的延迟来自 2026-11-29 晚高峰的一次站长实测，不代表长期表现。</p>
+<section class="alt" id="nodes"><div class="wrap"><h2>节点地区及网络连接说明</h2><p class="sub">下表的延迟来自 2026-11-29 晚高峰的一次本站实测，不代表长期表现。</p>
 <div class="tw"><table><thead><tr><th>地区</th><th>节点数</th><th>平均延迟</th><th>最低</th><th>最高</th></tr></thead><tbody><tr><td>新加坡</td><td>10</td><td>11.7 ms</td><td>10 ms</td><td>18 ms</td></tr><tr><td>香港</td><td>20</td><td>27.1 ms</td><td>26 ms</td><td>29 ms</td></tr><tr><td>台湾</td><td>10</td><td>36.6 ms</td><td>34 ms</td><td>39 ms</td></tr><tr><td>日本</td><td>10</td><td>48.8 ms</td><td>46 ms</td><td>52 ms</td></tr><tr><td>美国</td><td>10</td><td>99.5 ms</td><td>96 ms</td><td>103 ms</td></tr></tbody></table></div>
 <p>各地区适合的用途和选节点的方法见<a href="@/nodes.html">节点地区与线路说明</a>，原始读数见<a href="@/records.html">实测记录</a>。</p></div></section>
 
@@ -81,7 +81,7 @@ export function home(articles) {
 </tbody></table></div>
 <p>每个客户端的安装来源、订阅资格和常见问题见<a href="@/clients.html">第三方客户端兼容中心</a>；两类客户端的差别见<a href="@/blog/official-vs-third-party-clients.html">官方客户端与第三方客户端有什么区别</a>。</p></div></section>
 
-<section id="clash"><div class="wrap"><h2>Clash 与 FlClash 专题</h2><p class="sub">FlClash 等是独立的开源项目，与灵动云没有隶属或认证关系。</p>
+<section id="clash"><div class="wrap"><h2>Clash 与 FlClash 专题</h2><p class="sub">FlClash 等是独立的开源项目，不是灵动云开发的，与灵动云没有合作或认证关系。</p>
 <div class="grid g2">
 <div class="card"><h3>灵动云 Clash 订阅兼容性与申请说明</h3><p>谁可以申请订阅链接、怎么申请、拿到后如何导入 Clash 系客户端。</p><a href="@/blog/lingdongyun-clash-subscription.html">阅读申请说明 ›</a></div>
 <div class="card"><h3>FlClash 与灵动云的客户端兼容性指南</h3><p>FlClash 的安装来源、导入步骤，以及 TUN、系统代理等常见设置。</p><a href="@/blog/flclash-lingdongyun.html">阅读兼容性指南 ›</a></div>
@@ -106,15 +106,15 @@ export function home(articles) {
 
 <section class="alt" id="subscription"><div class="wrap"><h2>第三方订阅资格与申请政策</h2><p class="sub">不是所有套餐都能获得第三方订阅链接。</p>
 <ul><li>灵动云默认通过官方客户端提供服务，官方客户端对所有套餐开放。</li><li>年付且实付金额达到 ${money(SUB_THRESHOLD)} 的用户，可以向客服申请专属订阅链接。</li><li>是否符合资格，由客服根据订单确认。</li><li>订阅链接仅限本人使用，请勿外传。</li></ul>
-<p>以上是本站整理的灵动云订阅政策，以灵动云客服的答复为准。完整条件与申请步骤见<a href="@/subscription.html">订阅申请条件</a>。</p></div></section>
+<p>以上政策核对于 ${PRICE_DATE}，如有调整，以结算页与灵动云客服的答复为准。完整条件与申请步骤见<a href="@/subscription.html">订阅申请条件</a>。</p></div></section>
 
 <section id="articles"><div class="wrap"><h2>最新原创网络知识文章</h2><p class="sub">全部 ${articles.length} 篇专题见<a href="@/blog/index.html">知识中心</a>。</p>
 <div class="grid g3">${latest.map(a => `<div class="card"><h3><a href="@/blog/${a.slug}.html">${a.h1}</a></h3><p>${a.desc}</p><span class="when">更新于 ${a.upd}</span></div>`).join('')}</div></div></section>
 
-<section class="alt" id="notice"><div class="wrap"><h2>政策变动记录与可用性快照</h2><p class="sub">这两页是本站整理的记录，不是灵动云的官方公告或状态页。</p>
+<section class="alt" id="notice"><div class="wrap"><h2>政策变动记录与可用性快照</h2><p class="sub">这两页是核对记录与实测快照，不是实时监控；与账户相关的通知以灵动云用户中心为准。</p>
 <div class="grid g2">
 <div class="card"><h3>更新记录</h3><p>最近一条：${TODAY}，本站新增知识中心、客户端兼容中心和订阅申请条件页。</p><a href="@/announcements.html">查看更新记录 ›</a></div>
-<div class="card"><h3>可用性快照</h3><p>本站没有实时监控。最近一次全节点实测在 2026-11-29 晚高峰，60 个节点全部有响应。</p><a href="@/status.html">查看可用性快照 ›</a></div>
+<div class="card"><h3>可用性快照</h3><p>本页不是实时监控。最近一次全节点实测在 2026-11-29 晚高峰，60 个节点全部有响应。</p><a href="@/status.html">查看可用性快照 ›</a></div>
 </div></div></section>
 
 ${experienceSection()}
@@ -125,10 +125,10 @@ ${ctaSection()}`;
     path: 'index.html', nav: 'home', bodyClass: 'fp', scripts: ['assets/fullpage.js'],
     // 开场动画每次会话只播一次：在页面渲染前判断，避免闪一下
     headExtra: '<script>try{if(sessionStorage.getItem("ldyIntro"))document.documentElement.className+=" no-intro"}catch(e){}</script>\n<noscript><style>.intro{display:none}</style></noscript>\n',
-    bodyStart: `<div class="intro" aria-hidden="true"><div class="intro-in">${LOGO.replace(/ role="img" aria-label="[^"]*"/, '')}<b>${SITE_NAME}</b><span>个人站长运营 · 第三方测评</span><i>点击任意位置进入</i></div></div>\n`,
-    title: '灵动云机场测评 2026–2027｜套餐价格、客户端与 VPN 梯子选购指南',
-    desc: `灵动云 VPN 机场第三方测评：IEPL 专线 60 节点，月付 ${money(fu.monthly)} 起，年付 ${money(fuYear)} 折合 ${money(fuYearPm)}/月。整理套餐实付价、客户端获取方式、Clash 订阅申请条件与晚高峰实测，附 2026–2027 机场选购指南。`,
-    kw: '灵动云机场', kw2: ['灵动云', '灵动云VPN', '灵动云测评'], intent: '品牌信息与测评',
+    bodyStart: `<div class="intro" aria-hidden="true"><div class="intro-in">${LOGO.replace(LOGO_SIZE, 'width="92" height="92"')}<b>${SITE_NAME}</b><span>LingDongYun 官方网站</span><i>点击任意位置进入</i></div></div>\n`,
+    title: '灵动云官网 2026–2027｜套餐价格、客户端与 VPN 梯子选购指南',
+    desc: `灵动云官网：IEPL 专线 60 节点，月付 ${money(fu.monthly)} 起，年付 ${money(fuYear)} 折合 ${money(fuYearPm)}/月。提供套餐实付价、客户端获取方式、Clash 订阅申请条件与晚高峰实测，附 2026–2027 机场选购指南。`,
+    kw: '灵动云机场', kw2: ['灵动云', '灵动云VPN', '灵动云官网'], intent: '品牌官网首页',
     body,
     ld: [WEBSITE, homeFaqLd()],
   };
