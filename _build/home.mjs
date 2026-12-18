@@ -1,5 +1,5 @@
 import { experienceSection, faqSection, ctaSection, homeFaqLd } from './homefaq.mjs';
-import { SITE, TODAY, PRICE_DATE, PLANS, CYCLES, CHUANYUN, COUPON, SUB_THRESHOLD, WEBSITE, money, total, perMonth, yearly, reg, brandChip } from './lib.mjs';
+import { SITE, TODAY, PRICE_DATE, PLANS, CYCLES, CHUANYUN, COUPON, SUB_THRESHOLD, WEBSITE, SITE_NAME, LOGO, money, total, perMonth, yearly, reg, brandChip } from './lib.mjs';
 
 export function home(articles) {
   const fu = PLANS[0];
@@ -122,7 +122,10 @@ ${faqSection()}
 ${ctaSection()}`;
 
   return {
-    path: 'index.html', nav: 'home',
+    path: 'index.html', nav: 'home', bodyClass: 'fp', scripts: ['assets/fullpage.js'],
+    // 开场动画每次会话只播一次：在页面渲染前判断，避免闪一下
+    headExtra: '<script>try{if(sessionStorage.getItem("ldyIntro"))document.documentElement.className+=" no-intro"}catch(e){}</script>\n<noscript><style>.intro{display:none}</style></noscript>\n',
+    bodyStart: `<div class="intro" aria-hidden="true"><div class="intro-in">${LOGO.replace(/ role="img" aria-label="[^"]*"/, '')}<b>${SITE_NAME}</b><span>个人站长运营 · 第三方测评</span><i>点击任意位置进入</i></div></div>\n`,
     title: '灵动云机场测评 2026–2027｜套餐价格、客户端与 VPN 梯子选购指南',
     desc: `灵动云 VPN 机场第三方测评：IEPL 专线 60 节点，月付 ${money(fu.monthly)} 起，年付 ${money(fuYear)} 折合 ${money(fuYearPm)}/月。整理套餐实付价、客户端获取方式、Clash 订阅申请条件与晚高峰实测，附 2026–2027 机场选购指南。`,
     kw: '灵动云机场', kw2: ['灵动云', '灵动云VPN', '灵动云测评'], intent: '品牌信息与测评',

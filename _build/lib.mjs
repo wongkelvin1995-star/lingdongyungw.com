@@ -59,7 +59,7 @@ export function priceTable(rate = 1) {
 // ---------- 导航 ----------
 // 本站自己的标识（紫色圆形 + 白色"评"字），与 favicon 同一图形。ICON_V 用于刷新浏览器的图标缓存，换图标时加 1。
 export const ICON_V = 3;
-const LOGO = '<svg class="mark" viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="灵动云测评 LOGO"><circle cx="32" cy="32" r="32" fill="#6a3de8"/><path fill="#fff" d="M15,26.58L23.09,26.58 23.09,40.69C24.95,39.31 26.24,38.31 26.98,37.7 27.14,39.71 27.37,41.41 27.66,42.79 24.15,45.06 21.66,47.03 20.2,48.71L17.65,45.34C18.22,44.6,18.51,43.64,18.51,42.44L18.51,31.05 15,31.05 15,26.58z M30.49,22.07L33.38,30.16 29.04,31.57C28.1,28.79,27.11,26.06,26.08,23.38L30.49,22.07z M44.42,21.8L48.69,23.38 44.9,31.81 41.02,30.09C42.05,27.82,43.18,25.05,44.42,21.8z M26.84,16.77L47.93,16.77 47.93,21.18 39.88,21.18 39.88,32.95 49,32.95 49,37.35 39.88,37.35 39.88,48.98 34.86,48.98 34.86,37.35 25.15,37.35 25.15,32.95 34.86,32.95 34.86,21.18 26.84,21.18 26.84,16.77z M20.92,15.02C22.5,17.15,24,19.28,25.43,21.42L21.06,24.1C19.96,22.11,18.57,19.85,16.89,17.32L20.92,15.02z"/></svg>';
+export const LOGO = '<svg class="mark" viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="灵动云测评 LOGO"><circle cx="32" cy="32" r="32" fill="#6a3de8"/><path fill="#fff" d="M15,26.58L23.09,26.58 23.09,40.69C24.95,39.31 26.24,38.31 26.98,37.7 27.14,39.71 27.37,41.41 27.66,42.79 24.15,45.06 21.66,47.03 20.2,48.71L17.65,45.34C18.22,44.6,18.51,43.64,18.51,42.44L18.51,31.05 15,31.05 15,26.58z M30.49,22.07L33.38,30.16 29.04,31.57C28.1,28.79,27.11,26.06,26.08,23.38L30.49,22.07z M44.42,21.8L48.69,23.38 44.9,31.81 41.02,30.09C42.05,27.82,43.18,25.05,44.42,21.8z M26.84,16.77L47.93,16.77 47.93,21.18 39.88,21.18 39.88,32.95 49,32.95 49,37.35 39.88,37.35 39.88,48.98 34.86,48.98 34.86,37.35 25.15,37.35 25.15,32.95 34.86,32.95 34.86,21.18 26.84,21.18 26.84,16.77z M20.92,15.02C22.5,17.15,24,19.28,25.43,21.42L21.06,24.1C19.96,22.11,18.57,19.85,16.89,17.32L20.92,15.02z"/></svg>';
 const NAV = [
   ['home', '首页', 'index.html'],
   ['pricing', '套餐价格', 'pricing.html'],
@@ -125,9 +125,10 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <link rel="manifest" href="@/site.webmanifest">
 <meta name="theme-color" content="#1557d6">
 <link rel="stylesheet" href="@/assets/style.css">
+<link rel="preload" as="image" href="@/assets/img/bg-sky.webp" type="image/webp">
 ${lds.map(ld).join('\n')}
-</head><body>
-<a class="skip" href="#main">跳到正文</a>
+${page.headExtra || ''}</head><body class="sky${page.bodyClass ? ' ' + page.bodyClass : ''}">
+${page.bodyStart || ''}<a class="skip" href="#main">跳到正文</a>
 <div class="notice" role="note">${NOTICE}</div>
 <header class="top"><div class="wrap bar">
 <a class="logo" href="@/index.html" aria-label="${SITE_NAME}首页" title="返回${SITE_NAME}首页">${LOGO}<span>${SITE_NAME}</span></a>

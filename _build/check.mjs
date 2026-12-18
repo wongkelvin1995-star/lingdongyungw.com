@@ -150,6 +150,19 @@ for (const p of real) {
   for (const w of ['好评率', '满意度', '五星好评', '用户真实反馈', '用户真实评价']) if (t2.includes(w) && !/没有评分或好评率/.test(t2)) fail(`${p.f} 含无依据的评价表述"${w}"`);
 }
 
+// 首页展示效果：资源存在，且不影响无脚本和减少动效的访客
+{
+  const idx = read('index.html'), css = read('assets/style.css');
+  if (!exists('assets/img/bg-sky.webp') || !exists('assets/fullpage.js')) fail('首页背景图或整屏滑动脚本缺失');
+  if (!/<body class="sky fp">/.test(idx) || !/class="intro" aria-hidden="true"/.test(idx)) fail('首页缺少整屏模式或开场动画标记');
+  if (!idx.includes('<noscript><style>.intro{display:none}</style></noscript>')) fail('开场动画缺少无脚本兜底');
+  if (!/prefers-reduced-motion:reduce\)\{\.intro\{display:none\}/.test(css)) fail('开场动画缺少减少动效兜底');
+  if (!/animation:introOut/.test(css)) fail('开场动画不会自动结束');
+  if (/class="intro"[\s\S]*?lingdongyun-logo/.test(idx.slice(0, idx.indexOf('<header')))) fail('开场动画使用了灵动云品牌图标');
+  for (const p of real) if (p.f !== 'index.html' && /class="sky fp"|fullpage\.js|class="intro"/.test(p.html)) fail(`${p.f} 不应带首页的整屏或开场效果`);
+  for (const p of real) if (!/<body class="sky( fp)?">/.test(p.html) || !/rel="preload" as="image" href="[^"]*bg-sky\.webp"/.test(p.html)) fail(`${p.f} 缺少背景图设置`);
+}
+
 // 4. 价格核对：用改版前页面上的原始数值独立对照
 const ORIGINAL = {
   拂风: [[20, 20], [57, 19], [108, 18], [204, 17], [384, 16], [540, 15]],

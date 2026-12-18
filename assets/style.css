@@ -91,3 +91,39 @@ summary{transition:color .15s}details[open]>summary{color:var(--b)}
 @media(max-width:880px){.bento{grid-template-columns:1fr 1fr}.bento .w2{grid-column:span 1}.cta{padding:52px 0}}
 @media(max-width:560px){.bento{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){details::details-content{transition:none}html{scroll-behavior:auto}}
+/* === 首页：背景图、整屏滑动、开场动画 === */
+body.sky{background:#eef0ff}
+body.sky:before{content:"";position:fixed;inset:0;z-index:-1;background:#eef0ff url(img/bg-sky.webp) center/cover no-repeat}
+body.sky .top{background:rgba(255,255,255,.82)}
+body.fp section,body.fp .hero,body.fp .cta{background:transparent}
+body.fp section.alt{background:rgba(255,255,255,.46)}
+body.fp .hero.has-brand .ring{background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 71%)}
+body.sky .card,body.sky details,body.sky .tw,body.sky .box{box-shadow:0 6px 22px rgba(70,80,160,.08)}
+body.fp .foot{margin-top:0}
+/* 整屏滑动：只在桌面端由脚本开启（html.fp-on） */
+html.fp-on body.fp main>section{min-height:calc(100vh - 68px);display:flex;flex-direction:column;justify-content:center;padding-top:44px;padding-bottom:44px}
+html.fp-on body.fp main>section>.wrap{width:100%}
+html.fp-on body.fp main>section.hero{min-height:calc(100vh - 68px - 38px)}
+.fp-dots{display:none}
+html.fp-on .fp-dots{display:flex;flex-direction:column;gap:9px;position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:8}
+.fp-dots a{width:9px;height:9px;border-radius:50%;background:rgba(21,87,214,.22);transition:transform .2s,background .2s}
+.fp-dots a:hover{background:rgba(21,87,214,.55)}.fp-dots a.on{background:var(--b);transform:scale(1.45)}
+/* 开场动画：纯 CSS 自动结束，脚本只负责"点击跳过"和"每次会话只播一次" */
+.intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;background:#eef0ff url(img/bg-sky.webp) center/cover no-repeat;animation:introOut .7s ease 2.1s forwards;cursor:pointer}
+.intro-in{display:flex;flex-direction:column;align-items:center;gap:12px}
+.intro svg.mark{width:92px;height:92px;animation:introPop .9s cubic-bezier(.2,.9,.3,1.25) both;filter:drop-shadow(0 14px 28px rgba(90,60,220,.3))}
+.intro b{font-size:46px;letter-spacing:.14em;color:var(--ink);animation:introUp .8s .25s both}
+.intro span{font-size:15px;color:var(--mut);letter-spacing:.1em;animation:introUp .8s .5s both}
+.intro i{font-style:normal;font-size:12.5px;color:#8b93b5;margin-top:22px;animation:introUp .8s 1s both}
+.intro.gone,html.no-intro .intro{display:none}
+@keyframes introPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes introUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+@media(max-width:560px){.intro b{font-size:34px}.intro svg.mark{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){.intro{display:none}}
+/* === 内页：背景图上的阅读底板 === */
+body.sky main>.wrap.prose{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:18px;padding:22px 36px 34px;margin-top:16px;box-shadow:0 10px 34px rgba(70,80,160,.1)}
+body.sky main>.wrap.prose>h1:first-child,body.sky main>.wrap.prose>article>h1:first-child{margin-top:8px}
+body.sky .crumb{color:#4a5878}
+@media(max-width:880px){body.sky main>.wrap.prose{padding:18px 22px 28px;margin-left:12px;margin-right:12px}}
+@media(max-width:560px){body.sky main>.wrap.prose{padding:14px 16px 22px;margin-left:8px;margin-right:8px;border-radius:14px}}
