@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, '_dist');
-const SKIP = new Set(['_build', '_dist', '.claude', '.git', '.htaccess']);
+const SKIP = new Set(['_build', '_dist', '.claude', '.git', '.gitignore', '.htaccess', 'node_modules']);
 fs.rmSync(OUT, { recursive: true, force: true });
 let n = 0;
 (function copy(dir, to) {
