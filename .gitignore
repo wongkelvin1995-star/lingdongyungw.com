@@ -1,6 +1,7 @@
 # 生成的发布目录（由 node _build/dist.mjs 产出）
 _dist/
 _dist-vpn/
+_dist-client-tutorials/
 # 本机工具配置
 .claude/
 # 内部工作文档与验收输出，不进公开仓库

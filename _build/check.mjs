@@ -15,7 +15,7 @@ const exists = rel => fs.existsSync(path.join(ROOT, rel));
 function walk(dir, acc = []) {
   for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
     const rel = path.posix.join(dir, e.name);
-    if (e.isDirectory()) { if (!['_build', '_dist', '_dist-vpn', 'sub', '.claude', '.git'].includes(e.name)) walk(rel, acc); }
+    if (e.isDirectory()) { if (!['_build', '_dist', '_dist-vpn', '_dist-client-tutorials', 'sub', '.claude', '.git'].includes(e.name)) walk(rel, acc); }
     else if (e.name.endsWith('.html')) acc.push(rel);
   }
   return acc;
